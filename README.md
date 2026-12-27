@@ -21,6 +21,12 @@
 
 也可以直接下载 `fonts/` 里的 .ttf，在 Font Overwrite 里 Import Font 导入。
 
+## v1.1.1 修复英文/数字重叠
+
+- 根因：三款字体 UPM 为 1000，而 SFUI 及官方 larafonts 移植字体为 2048；系统按 SFUI 度量取字时拉丁/数字 advance 被缩放约一半，字母数字互相重叠（汉字走苹方回退故正常）。
+- 三款整体缩放至 UPM 2048，与 SFUI 一致；行高度量随之对齐（1950/-494）。
+- 英文/数字/常用标点移植合并：霞鹜文楷配 Fira Sans、得意黑配 Inter ExtraBold、思源黑体配 Inter Regular，字形与字宽一并移植并按 cap 高对齐基线。
+
 ## v1.1.0 优化（修复文字重叠/挤压）
 
 - 按官方 larafonts 移植方法补齐 SFUI 可变字体身份表（fvar/avar/STAT/trak/meta + 空 gvar），系统按字重/光学尺寸取字时不再错位。
@@ -41,5 +47,6 @@
 - 霞鹜文楷：https://github.com/lxgw/LxgwWenKai （SIL OFL 1.1）
 - 得意黑：https://github.com/atelier-anchor/smiley-sans （SIL OFL 1.1）
 - 思源黑体 / Noto Sans SC：https://github.com/google/fonts （SIL OFL 1.1）
+- 拉丁/数字字形：Fira Sans（https://github.com/mozilla/Fira，SIL OFL 1.1）、Inter（https://github.com/rsms/inter，SIL OFL 1.1）
 
 许可全文见 [OFL.txt](OFL.txt)。移植方法：fontTools 子集化 + 替换 name 表为 SFUI（.SFUI-Regular）+ 嫁接 SFUI 可变轴表。
