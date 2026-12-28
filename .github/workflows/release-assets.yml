@@ -1,0 +1,21 @@
+name: release-assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/release-assets.yml'
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload fonts to v1.4.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -1 fonts | tee /tmp/list.txt
+          wc -l /tmp/list.txt
+          gh release upload v1.4.0 fonts/* --clobber
+          gh release view v1.4.0 --json assets --jq '.assets | length'
