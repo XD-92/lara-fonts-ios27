@@ -21,13 +21,29 @@
 
 也可以直接下载 `fonts/` 里的 .ttf，在 Font Overwrite 里 Import Font 导入。
 
+## v1.3.2 全局补齐（Italic/Mono 子集 + 锁屏时钟）
+
+实测 iPhone 16 Pro / iOS 27.0.1 目标文件大小：`SFUIItalic.ttf` 约 1.1MB、`SFUIMono.ttf` 约 219KB，全量字体（2.4–4.3MB）塞不进。本版三款 ②Italic / ③Mono 同名换成子集版：拉丁+拼音+符号（Italic 约 310KB、Mono 约 172KB），不含中文，中文斜体/等宽回退 ①Standard。`fonts.json` 条目名已注明「子集」，链接不变。
+
+**全局应用顺序（选一款风格，全部做完再 Respring）：**
+
+1. lara-f2 先 Initialize System 成功（别先开 Cyanide，漏洞状态会互相污染）。
+2. ①Standard：仓库列表点「（全局①Standard）」应用（v1.3.1 等长填充版）。
+3. ②Italic子集：下载同款 `-SFUIItalic.ttf`，Import Font 导入，顶部槽位选 **Italic** 应用。⚠️ 不要在仓库列表直接点②条目，会打进 Standard 槽。
+4. ③Mono子集：下载同款 `-SFUIMono.ttf`，Import Font 导入，槽位选 **Mono** 应用。同样不要在仓库列表直接点③。
+5. 锁屏时钟（实验性）：下载 `fonts/LXGWClock-SFUISoft.ttc` 存到「文件」，Tweaks → System → **Custom Overwrite**，目标填 `/System/Library/Fonts/CoreUI/SFUISoft.ttc`，源选该文件，Overwrite 看 `overwrite ok`。
+6. Respring，看全局与锁屏大时钟。时钟没变别重启（重启会还原已生效的全局字体），同一会话再试 `fonts/LXGWClock-ADTNumeric.ttc`，目标 `/System/Library/Fonts/Core/ADTNumeric.ttc`，Respring 再看。
+7. 恢复：重启手机，全部还原；重启后需重新应用整套。
+
+时钟 ttc 只含数字 0-9、冒号、点、空格（霞鹜文楷工程数字），name 表为推测原名，猜错只会时钟不变。⚠️ 未真机验证完整流程。
+
 ## v1.3.1 Standard 等长填充（修 lara-f2 校验失败）
 
 lara-f2 v1.0.31 起 Font Overwrite 覆写后读回整文件与源文件严格相等才算通过；VFS 原地写页不截断，源字体比系统原字体小时读回带原字体尾部，必报「字体校验失败」。
 
 本版三款 Standard 文件（`LXGWWenKai-SFUI.ttf` / `SmileySans-SFUI.ttf` / `NotoSansSC-SFUI.ttf`）尾部补零填充到与 iPhone 16 Pro / iOS 27.0.1 系统 `SFUI.ttf` 完全等长（7,872,452 字节），同名覆盖原文件，`fonts.json` 链接不变。字体表目录、字形、cmap 不变，补零在文件尾不影响解析。**用法不变：仓库列表重新点选①Standard 应用即可，不用手动导入。**
 
-⚠️ 未真机验证；等长只对上述机型/系统成立，其他机型/系统原字体大小不同仍可能校验失败。Italic / Mono 槽位原文件大小未知，本版未填充，导入②③仍可能校验失败，待实测大小后补。
+⚠️ 未真机验证；等长只对上述机型/系统成立，其他机型/系统原字体大小不同仍可能校验失败。Italic / Mono 已于 v1.3.2 换子集版解决。
 
 ## v1.3.0 扩大字符适配（英语 + 拼音）
 
@@ -54,7 +70,7 @@ lara-f2 Font Overwrite 只有三个可覆写槽位：Standard（`SFUI.ttf`）、
 
 **机制限制（lara 覆盖不到，不要硬凑）：**
 
-- 锁屏大时钟：iOS 16 起锁屏时钟用独立可变字体（Metropolitan 等样式），iOS 26 起锁屏计时器还有单独的数字字体，都不在三槽位内，换不了；锁屏日期/通知走系统字体的部分会换。
+- 锁屏大时钟：不在三槽位内，v1.3.2 起提供时钟 ttc 走 Custom Overwrite 实验性覆写（见上）。
 - 圆体（SF Rounded）、紧凑体（SF Compact）、衬线（New York）等设计变体是独立字体文件，lara 未开放覆写，个别界面（如部分徽标、健康类 App）仍是原样。
 - 明确指定苹方（PingFang）的 App/网页、键盘、Emoji 不受影响（Emoji 覆写被 lara 主动禁用防崩溃）。
 - 生僻字不在 GB2312 子集内，仍回退苹方。
