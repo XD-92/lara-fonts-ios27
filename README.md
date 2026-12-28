@@ -21,6 +21,26 @@
 
 也可以直接下载 `fonts/` 里的 .ttf，在 Font Overwrite 里 Import Font 导入。
 
+## v1.2.0 全局覆盖（三槽位全补）
+
+lara-f2 Font Overwrite 只有三个可覆写槽位：Standard（`SFUI.ttf`）、Italic（`SFUIItalic.ttf`）、Mono（`SFUIMono.ttf`）。v1.1.x 只补了 Standard，所以斜体、等宽（计时器/代码/部分数字）等地方没换上。本版三款风格各补齐 Italic（真斜切字形）与 Mono（拉丁/数字等宽 0.6em、汉字全角）变体，共 9 个文件。
+
+**全局应用顺序（选一款风格，三步做完再 Respring）：**
+
+1. 仓库列表点「（全局①Standard）」条目应用（仓库条目只能打 Standard 槽）。
+2. 下载同款「-SFUIItalic.ttf」，Import Font 导入，顶部槽位选 **Italic**，点该字体应用。⚠️ 不要在仓库列表直接点②条目，那样会把斜体版打进 Standard 槽。
+3. 下载同款「-SFUIMono.ttf」，Import Font 导入，槽位选 **Mono**，点该字体应用。同样不要在仓库列表直接点③条目。
+4. Respring。
+
+覆盖范围：凡系统字体（SFUI）渲染的地方——设置、控制中心、通知、桌面图标标签、App 内系统字体、斜体与等宽文本——英文、数字、中文一起换（字体内含汉字字形，不走苹方回退）。
+
+**机制限制（lara 覆盖不到，不要硬凑）：**
+
+- 锁屏大时钟：iOS 16 起锁屏时钟用独立可变字体（Metropolitan 等样式），iOS 26 起锁屏计时器还有单独的数字字体，都不在三槽位内，换不了；锁屏日期/通知走系统字体的部分会换。
+- 圆体（SF Rounded）、紧凑体（SF Compact）、衬线（New York）等设计变体是独立字体文件，lara 未开放覆写，个别界面（如部分徽标、健康类 App）仍是原样。
+- 明确指定苹方（PingFang）的 App/网页、键盘、Emoji 不受影响（Emoji 覆写被 lara 主动禁用防崩溃）。
+- 生僻字不在 GB2312 子集内，仍回退苹方。
+
 ## v1.1.1 修复英文/数字重叠
 
 - 根因：三款字体 UPM 为 1000，而 SFUI 及官方 larafonts 移植字体为 2048；系统按 SFUI 度量取字时拉丁/数字 advance 被缩放约一半，字母数字互相重叠（汉字走苹方回退故正常）。
