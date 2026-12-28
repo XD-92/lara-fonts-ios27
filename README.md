@@ -21,6 +21,14 @@
 
 也可以直接下载 `fonts/` 里的 .ttf，在 Font Overwrite 里 Import Font 导入。
 
+## v1.3.1 Standard 等长填充（修 lara-f2 校验失败）
+
+lara-f2 v1.0.31 起 Font Overwrite 覆写后读回整文件与源文件严格相等才算通过；VFS 原地写页不截断，源字体比系统原字体小时读回带原字体尾部，必报「字体校验失败」。
+
+本版三款 Standard 文件（`LXGWWenKai-SFUI.ttf` / `SmileySans-SFUI.ttf` / `NotoSansSC-SFUI.ttf`）尾部补零填充到与 iPhone 16 Pro / iOS 27.0.1 系统 `SFUI.ttf` 完全等长（7,872,452 字节），同名覆盖原文件，`fonts.json` 链接不变。字体表目录、字形、cmap 不变，补零在文件尾不影响解析。**用法不变：仓库列表重新点选①Standard 应用即可，不用手动导入。**
+
+⚠️ 未真机验证；等长只对上述机型/系统成立，其他机型/系统原字体大小不同仍可能校验失败。Italic / Mono 槽位原文件大小未知，本版未填充，导入②③仍可能校验失败，待实测大小后补。
+
 ## v1.3.0 扩大字符适配（英语 + 拼音）
 
 三款 × 三槽位共 9 个文件同名更新，`fonts.json` 条目不变，重新应用即可。
