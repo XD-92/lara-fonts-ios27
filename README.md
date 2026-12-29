@@ -28,7 +28,7 @@
 
 如果你下载了压缩包，解压出来会有好几个文件。**不要把五个文件挨个全换上，全换会乱码。**
 
-原因是：这些文件是给不同位置用的，不是五个都要换。普通人换全局字体，只需要其中**一个**主字体文件（名字以 `-SFUI.ttf` 结尾的那个）。其余文件是进阶补齐用的，新手跳过完全不影响换全局字体。
+原因是：这些文件是给不同位置用的，不是五个都要换。普通人换全局字体，只需要其中**一个**主字体文件（名字以 `-SFUI.ttf` 结尾的那个）。其余文件是进阶补齐用的，新手跳过完全不影响换全局字体。每个文件到底干什么的，见下面「文件清单」一节，一个不漏都列了。
 
 ### ③ 乱码了别慌，重启就恢复
 
@@ -52,7 +52,7 @@
 
 如果你已经下载了压缩包或单个字体文件，也可以手动导入：
 
-1. 解压后，**只找名字以 `-SFUI.ttf` 结尾的主字体文件**，例如 `LXGWWenKai-SFUI.ttf`。其他文件先不管。
+1. 解压后，**只找名字以 `-SFUI.ttf` 结尾的主字体文件**，例如 `fonts/LXGWWenKai-SFUI.ttf`。其他文件先不管。
 2. **Import Font 在哪：**打开 lara-f2 → **Tweaks → Font Overwrite**，在这个页面里找 **Import Font** 按钮。
 3. 点 Import Font，选刚才那个 `-SFUI.ttf` 文件导入。
 4. 导入后它会出现在列表里，点它应用。
@@ -100,6 +100,66 @@
 
 先确认你点的是最新版的 ①Standard（仓库列表重新点一次即可，不用手动导入）。等长填充是按 iPhone 16 Pro / iOS 27.0.1 的原字体大小做的，其他机型/系统原字体大小不同，仍可能校验失败。
 
+## 文件清单：每个文件是干什么的，新手用不用管
+
+仓库根目录有 4 个文件，`fonts/` 文件夹里有 54 个字体文件。下面全部列出，一个不漏。**新手只需要认准一类：名字以 `-SFUI.ttf` 结尾的主字体文件（6 款各 1 个），或者干脆加仓库什么文件都不下载。其余全部是进阶文件，新手不用管、不要乱换。**
+
+### 根目录（4 个）
+
+| 文件 | 干什么的 | 新手用不用管 |
+|---|---|---|
+| `README.md` | 就是你正在看的这篇教程 | 看它就行 |
+| `fonts.json` | 仓库清单：加仓库时粘贴的链接指向它，lara-f2 靠它列出 6 款 × 3 槽位共 18 条字体 | 只粘贴链接，不用打开、不要改 |
+| `specimen.png` | 六款字体的样张图片，教程开头那张图 | 不用管 |
+| `OFL.txt` | 字体许可全文（SIL OFL 1.1） | 不用管 |
+
+### 主字体：全局换字体就靠它（6 个，新手只用这一个）
+
+名字以 `-SFUI.ttf` 结尾，对应 Font Overwrite 的 ①Standard 槽，换全局中文+英文+数字。加仓库点 ①Standard 用的就是它；手动导入也只导它。
+
+| 文件 | 字体 |
+|---|---|
+| `fonts/LXGWWenKai-SFUI.ttf` | 霞鹜文楷 |
+| `fonts/SmileySans-SFUI.ttf` | 得意黑 |
+| `fonts/NotoSansSC-SFUI.ttf` | 思源黑体 |
+| `fonts/NotoSerifSC-SFUI.ttf` | 思源宋体 |
+| `fonts/ZCOOLKuaiLe-SFUI.ttf` | 站酷快乐体 |
+| `fonts/MaShanZheng-SFUI.ttf` | 马善政 |
+
+### 斜体 / 等宽补齐（12 个，进阶，新手不用管）
+
+`-SFUIItalic.ttf` 是斜体槽（②Italic）文件，`-SFUIMono.ttf` 是等宽槽（③Mono，计时器/代码/部分数字）文件。它们是拉丁+拼音+符号子集，不含中文，中文回退主字体。想补齐的看附录顺序；**不要在仓库列表里直接点 ②③ 条目**，要下载后 Import Font 导入再选槽位。
+
+- 霞鹜文楷：`fonts/LXGWWenKai-SFUIItalic.ttf`、`fonts/LXGWWenKai-SFUIMono.ttf`
+- 得意黑：`fonts/SmileySans-SFUIItalic.ttf`、`fonts/SmileySans-SFUIMono.ttf`
+- 思源黑体：`fonts/NotoSansSC-SFUIItalic.ttf`、`fonts/NotoSansSC-SFUIMono.ttf`
+- 思源宋体：`fonts/NotoSerifSC-SFUIItalic.ttf`、`fonts/NotoSerifSC-SFUIMono.ttf`
+- 站酷快乐体：`fonts/ZCOOLKuaiLe-SFUIItalic.ttf`、`fonts/ZCOOLKuaiLe-SFUIMono.ttf`
+- 马善政：`fonts/MaShanZheng-SFUIItalic.ttf`、`fonts/MaShanZheng-SFUIMono.ttf`
+
+### 苹方槽文件（5 个，进阶，新手不用管）
+
+名字以 `-PingFangUI.ttc` 结尾，给明确指定苹方的 App/界面用的，走 Custom Overwrite 进阶覆写。注意：得意黑没有这个文件，其余五款各一个。
+
+- `fonts/LXGWWenKai-PingFangUI.ttc`（霞鹜文楷）
+- `fonts/NotoSansSC-PingFangUI.ttc`（思源黑体）
+- `fonts/NotoSerifSC-PingFangUI.ttc`（思源宋体）
+- `fonts/ZCOOLKuaiLe-PingFangUI.ttc`（站酷快乐体）
+- `fonts/MaShanZheng-PingFangUI.ttc`（马善政）
+
+### 锁屏时钟文件（31 个，实验性进阶，新手不用管）
+
+名字里带 `Clock-` 的都是锁屏大时钟的数字候选文件，只含数字等少量字符，**只换它们全局字体不会变**（只换 `ADTNumeric` 没反应就是这个原因）。后缀表示它试图对准的系统时钟字体槽位：`LockClock` / `SFUIRounded` / `SFUISoft` / `ADTNumeric` / `SFCompact` / `SFCompactRounded`，一次只试一个，走 Custom Overwrite，方法见第 5 节。得意黑只有 1 个时钟文件，其余五款各 6 个。
+
+- 霞鹜文楷（6 个）：`fonts/LXGWClock-LockClock.ttc`、`fonts/LXGWClock-SFUIRounded.ttc`、`fonts/LXGWClock-SFUISoft.ttc`、`fonts/LXGWClock-ADTNumeric.ttc`、`fonts/LXGWClock-SFCompact.ttf`、`fonts/LXGWClock-SFCompactRounded.ttf`
+- 思源黑体（6 个）：`fonts/NotoSansClock-LockClock.ttc`、`fonts/NotoSansClock-SFUIRounded.ttc`、`fonts/NotoSansClock-SFUISoft.ttc`、`fonts/NotoSansClock-ADTNumeric.ttc`、`fonts/NotoSansClock-SFCompact.ttf`、`fonts/NotoSansClock-SFCompactRounded.ttf`
+- 思源宋体（6 个）：`fonts/NotoSerifClock-LockClock.ttc`、`fonts/NotoSerifClock-SFUIRounded.ttc`、`fonts/NotoSerifClock-SFUISoft.ttc`、`fonts/NotoSerifClock-ADTNumeric.ttc`、`fonts/NotoSerifClock-SFCompact.ttf`、`fonts/NotoSerifClock-SFCompactRounded.ttf`
+- 站酷快乐体（6 个）：`fonts/ZCOOLClock-LockClock.ttc`、`fonts/ZCOOLClock-SFUIRounded.ttc`、`fonts/ZCOOLClock-SFUISoft.ttc`、`fonts/ZCOOLClock-ADTNumeric.ttc`、`fonts/ZCOOLClock-SFCompact.ttf`、`fonts/ZCOOLClock-SFCompactRounded.ttf`
+- 马善政（6 个）：`fonts/MaShanClock-LockClock.ttc`、`fonts/MaShanClock-SFUIRounded.ttc`、`fonts/MaShanClock-SFUISoft.ttc`、`fonts/MaShanClock-ADTNumeric.ttc`、`fonts/MaShanClock-SFCompact.ttf`、`fonts/MaShanClock-SFCompactRounded.ttf`
+- 得意黑（1 个）：`fonts/SmileyClock-ADTNumeric.ttc`
+
+> 教程里出现的 `/System/Library/Fonts/...` 路径（如系统原有的 `SFUI.ttf`、`SFUISoft.ttc`、`ADTNumeric.ttc`）是 iPhone 系统里原有的字体文件，不是仓库文件，不用下载；进阶覆写时把它们填作「目标」即可。
+
 ## 7. 六款字体介绍
 
 挑一款喜欢的就行，不用全装：
@@ -136,11 +196,11 @@
 
 ### 三个槽位（进阶补齐）
 
-lara-f2 Font Overwrite 只有三个可覆写槽位：Standard（`SFUI.ttf`）、Italic（`SFUIItalic.ttf`）、Mono（`SFUIMono.ttf`）。只换 Standard 时，斜体、等宽（计时器/代码/部分数字）等地方没换上。想补齐的，按顺序全部做完再 Respring：
+lara-f2 Font Overwrite 只有三个可覆写槽位：Standard（系统 `SFUI.ttf`）、Italic（系统 `SFUIItalic.ttf`）、Mono（系统 `SFUIMono.ttf`）。只换 Standard 时，斜体、等宽（计时器/代码/部分数字）等地方没换上。想补齐的，按顺序全部做完再 Respring：
 
 1. ①Standard：仓库列表点「（全局①Standard）」应用。
-2. ②Italic 子集：下载同款 `-SFUIItalic.ttf`，Import Font 导入，顶部槽位选 **Italic** 应用。⚠️ 不要在仓库列表直接点 ② 条目，会打进 Standard 槽。
-3. ③Mono 子集：下载同款 `-SFUIMono.ttf`，Import Font 导入，槽位选 **Mono** 应用。同样不要在仓库列表直接点 ③。
+2. ②Italic 子集：下载同款 `-SFUIItalic.ttf` 文件（见文件清单），Import Font 导入，顶部槽位选 **Italic** 应用。⚠️ 不要在仓库列表直接点 ② 条目，会打进 Standard 槽。
+3. ③Mono 子集：下载同款 `-SFUIMono.ttf` 文件（见文件清单），Import Font 导入，槽位选 **Mono** 应用。同样不要在仓库列表直接点 ③。
 4. Respring。
 
 ②③ 是拉丁+拼音+符号子集，不含中文，中文斜体/等宽回退 ①Standard。
@@ -153,18 +213,18 @@ lara-f2 Font Overwrite 只有三个可覆写槽位：Standard（`SFUI.ttf`）、
 
 - ①Standard：GB2312 汉字 + 英语/拼音/符号全覆盖（cmap 9136，与原三款一致），UPM 2048，尾部补零等长填充到 7,872,452 字节。
 - ②Italic 子集 / ③Mono 子集：拉丁+拼音+符号子集（Italic 约 295–332KB、Mono 约 160–190KB），真斜切 / 等宽 1229。
-- 苹方槽：`NotoSerifSC-PingFangUI.ttc` / `ZCOOLKuaiLe-PingFangUI.ttc` / `MaShanZheng-PingFangUI.ttc`（21 face，Custom Overwrite 用）。
-- 锁屏时钟候选：每款 6 个（LockClock / SFUIRounded / SFUISoft / ADTNumeric / SFCompact / SFCompactRounded），数字等宽。
+- 苹方槽：`fonts/NotoSerifSC-PingFangUI.ttc` / `fonts/ZCOOLKuaiLe-PingFangUI.ttc` / `fonts/MaShanZheng-PingFangUI.ttc`（21 face，Custom Overwrite 用）。
+- 锁屏时钟候选：每款 6 个（LockClock / SFUIRounded / SFUISoft / ADTNumeric / SFCompact / SFCompactRounded），数字等宽，文件名见文件清单。
 - `fonts.json` 新增 9 条（每款三槽位），仓库列表直接点 ①Standard 应用，②③导入后选槽。缺字形（拼音声调等）由 Fira Sans 补齐。
 - ⚠️ 仅在 iPhone 16 Pro / iOS 27.0.1 规格下制作，未真机验证；实验性，重启恢复。
 
 #### v1.3.2 全局补齐（Italic/Mono 子集 + 锁屏时钟）
 
-实测 iPhone 16 Pro / iOS 27.0.1 目标文件大小：`SFUIItalic.ttf` 约 1.1MB、`SFUIMono.ttf` 约 219KB，全量字体（2.4–4.3MB）塞不进。本版三款 ②Italic / ③Mono 同名换成子集版：拉丁+拼音+符号（Italic 约 310KB、Mono 约 172KB），不含中文，中文斜体/等宽回退 ①Standard。`fonts.json` 条目名已注明「子集」，链接不变。锁屏时钟走 Custom Overwrite 实验性覆写，见第 5 节；时钟 ttc 只含数字 0-9、冒号、点、空格（霞鹜文楷工程数字），name 表为推测原名，猜错只会时钟不变。⚠️ 未真机验证完整流程。
+实测 iPhone 16 Pro / iOS 27.0.1 目标文件大小：系统 `SFUIItalic.ttf` 约 1.1MB、系统 `SFUIMono.ttf` 约 219KB，全量字体（2.4–4.3MB）塞不进。本版三款 ②Italic / ③Mono 同名换成子集版：拉丁+拼音+符号（Italic 约 310KB、Mono 约 172KB），不含中文，中文斜体/等宽回退 ①Standard。`fonts.json` 条目名已注明「子集」，链接不变。锁屏时钟走 Custom Overwrite 实验性覆写，见第 5 节；时钟 ttc 只含数字 0-9、冒号、点、空格（霞鹜文楷工程数字），name 表为推测原名，猜错只会时钟不变。⚠️ 未真机验证完整流程。
 
 #### v1.3.1 Standard 等长填充（修 lara-f2 校验失败）
 
-lara-f2 v1.0.31 起 Font Overwrite 覆写后读回整文件与源文件严格相等才算通过；VFS 原地写页不截断，源字体比系统原字体小时读回带原字体尾部，必报「字体校验失败」。本版三款 Standard 文件（`LXGWWenKai-SFUI.ttf` / `SmileySans-SFUI.ttf` / `NotoSansSC-SFUI.ttf`）尾部补零填充到与 iPhone 16 Pro / iOS 27.0.1 系统 `SFUI.ttf` 完全等长（7,872,452 字节），同名覆盖原文件，`fonts.json` 链接不变。字体表目录、字形、cmap 不变，补零在文件尾不影响解析。用法不变：仓库列表重新点选 ①Standard 应用即可，不用手动导入。⚠️ 未真机验证；等长只对上述机型/系统成立，其他机型/系统原字体大小不同仍可能校验失败。Italic / Mono 已于 v1.3.2 换子集版解决。
+lara-f2 v1.0.31 起 Font Overwrite 覆写后读回整文件与源文件严格相等才算通过；VFS 原地写页不截断，源字体比系统原字体小时读回带原字体尾部，必报「字体校验失败」。本版三款 Standard 文件（`fonts/LXGWWenKai-SFUI.ttf` / `fonts/SmileySans-SFUI.ttf` / `fonts/NotoSansSC-SFUI.ttf`）尾部补零填充到与 iPhone 16 Pro / iOS 27.0.1 系统 `SFUI.ttf` 完全等长（7,872,452 字节），同名覆盖原文件，`fonts.json` 链接不变。字体表目录、字形、cmap 不变，补零在文件尾不影响解析。用法不变：仓库列表重新点选 ①Standard 应用即可，不用手动导入。⚠️ 未真机验证；等长只对上述机型/系统成立，其他机型/系统原字体大小不同仍可能校验失败。Italic / Mono 已于 v1.3.2 换子集版解决。
 
 #### v1.3.0 扩大字符适配（英语 + 拼音）
 
